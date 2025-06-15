@@ -1,22 +1,30 @@
 # ReNative Environment Checker
 
-A smart CLI utility to validate and repair your development environment for [ReNative](https://renative.org/) projects.
+This CLI tool verifies and optionally repairs your ReNative environment, including:
+
+- Node.js, npm
+- Java (JDK), Watchman, Python3
+- Android SDK
+- Xcode CLI tools
+- Project-specific requirements
 
 ---
 
-## 🚀 Features
+## 🔧 Features
 
-- ✅ Validates Node, npm, Java (JDK), Xcode CLI, Android SDK, Watchman, and Python3
-- 🔧 Offers to install or update missing tools
-- 💡 `--dry-run` mode shows all steps without executing
-- 📁 `--project <path>` mode inspects your ReNative project and checks platform-specific requirements
-- 🆘 `--help` flag with detailed usage instructions
+| Feature                  | Description                                                                 |
+|--------------------------|-----------------------------------------------------------------------------|
+| `--dry-run`              | Show all actions without executing anything                                 |
+| `--project <path>`       | Analyze a ReNative project and check required platform environments         |
+| 🔄 Auto-fix support       | Prompts to install or fix missing tools with safe commands                  |
+| 📝 JSON reporting        | Saves the output as `renative-env-report.json` for easy CI tracking         |
+| 📋 Manual Fix Guidance    | If you decline auto-fix, manual instructions are shown                      |
 
 ---
 
-## 🛠️ Usage
+## 🔄 Example Usage
 
-Make the script executable:
+### Full check and auto-fix:
 
 ```bash
-chmod +x check-renative-env.sh
+./check-renative-env.sh
