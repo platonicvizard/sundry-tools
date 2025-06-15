@@ -1,0 +1,14 @@
+{
+  "Node.js": {
+    "status": "installed",
+    "version": "18.16",
+    "fixable": false,
+    "fix_command": ""
+  },
+  "Java (JDK)": {
+    "status": "missing",
+    "version": "n/a",
+    "fixable": true,
+    "fix_command": "brew install openjdk@17"
+  }
+}
