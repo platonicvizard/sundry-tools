@@ -28,3 +28,11 @@ This CLI tool verifies and optionally repairs your ReNative environment, includi
 
 ```bash
 ./check-renative-env.sh
+
+
+## ✨ Add Your Own Environment Check
+
+Use the helper script to scaffold a new check:
+
+```bash
+./generate-feature.sh <tool-name>
