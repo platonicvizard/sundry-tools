@@ -1,0 +1,32 @@
+{
+  "docker": {
+    "name": "Docker",
+    "command": "docker",
+    "fix_command": "brew install --cask docker"
+  },
+  "jq": {
+    "name": "Jq",
+    "command": "jq",
+    "fix_command": "brew install jq"
+  },
+  "python3": {
+    "name": "Python3",
+    "command": "python3",
+    "fix_command": "brew install python"
+  },
+  "node": {
+    "name": "Node.js",
+    "command": "node",
+    "fix_command": "brew install node"
+  },
+  "watchman": {
+    "name": "Watchman",
+    "command": "watchman",
+    "fix_command": "brew install watchman"
+  },
+  "xcode-cli-tools": {
+    "name": "Xcode CLI Tools",
+    "command": "/usr/bin/xcode-select --install",
+    "fix_command": "/usr/bin/xcode-select --install"
+  }
+}

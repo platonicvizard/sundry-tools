@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 FEATURES_DIR="./features"
+INDEX_FILE="${FEATURES_DIR}/features.json"
 
 if [ -z "$1" ]; then
   echo "❌ Usage: ./generate-feature.sh <feature-name>"
@@ -12,7 +13,7 @@ FILE_NAME="${TOOL_NAME}.sh"
 FEATURE_FILE="${FEATURES_DIR}/${FILE_NAME}"
 CAMEL_CASE_NAME=$(echo "$TOOL_NAME" | sed -E 's/(^|-)(\w)/\U\2/g')
 
-# Known tools with commands and installers
+# Known tools
 declare -A known_cmds=(
   [docker]="docker"
   [git]="git"
@@ -33,7 +34,7 @@ declare -A known_installs=(
   [brew]="/bin/bash -c \"\$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
 )
 
-# Create directory if missing
+# Create directory if needed
 if [ ! -d "$FEATURES_DIR" ]; then
   mkdir -p "$FEATURES_DIR"
   echo "📁 Created features directory."
@@ -51,11 +52,11 @@ if [ -f "$FEATURE_FILE" ]; then
   echo "📝 Overwriting existing feature..."
 fi
 
-# Detect values
+# Resolve values
 cmd="${known_cmds[$TOOL_NAME]:-<your_command_here>}"
 fix_cmd="${known_installs[$TOOL_NAME]:-<your_fix_command_here>}"
 
-# Create feature script
+# Write feature file
 cat <<EOF > "$FEATURE_FILE"
 #!/usr/bin/env bash
 name="${CAMEL_CASE_NAME}"
@@ -80,4 +81,24 @@ fi
 EOF
 
 chmod +x "$FEATURE_FILE"
-echo "✅ Feature ready: $FEATURE_FILE"
+echo "✅ Feature script ready: $FEATURE_FILE"
+
+# Update features.json index
+if [ ! -f "$INDEX_FILE" ]; then
+  echo "{}" > "$INDEX_FILE"
+fi
+
+# Add or update entry using jq (must be installed)
+if command -v jq >/dev/null 2>&1; then
+  TMP_FILE=$(mktemp)
+  jq --arg key "$TOOL_NAME" --arg name "$CAMEL_CASE_NAME" --arg cmd "$cmd" --arg fix "$fix_cmd" \
+    '.[$key] = { "name": $name, "command": $cmd, "fix_command": $fix }' "$INDEX_FILE" > "$TMP_FILE" && mv "$TMP_FILE" "$INDEX_FILE"
+  echo "📄 Updated index: $INDEX_FILE"
+else
+  echo "⚠️  jq not found. Skipping index update."
+fi
+
+# Auto-generate documentation
+if [ -f "./generate-feature-docs.sh" ]; then
+  ./generate-feature-docs.sh
+fi
