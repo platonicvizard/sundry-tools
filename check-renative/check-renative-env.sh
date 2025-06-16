@@ -1,5 +1,21 @@
 #!/usr/bin/env bash
 
+# Ensure Bash 4.0 or higher is used (associative arrays required)
+if (( BASH_VERSINFO[0] < 4 )); then
+  echo "❌ Bash version ${BASH_VERSION} is not supported."
+  echo "👉 Please run this script with Bash 4.0 or higher."
+
+  if [[ "$OSTYPE" == "darwin"* ]]; then
+    echo "💡 macOS users: You can install Bash 5 via Homebrew:"
+    echo "    brew install bash"
+    echo "Then run the script using:"
+    echo "    /opt/homebrew/bin/bash ./check-renative-env.sh"
+  fi
+
+  exit 1
+fi
+
+
 FEATURES_DIR="./features"
 REPORT_FILE="renative-env-report.json"
 declare -A REPORT
@@ -12,12 +28,18 @@ usage() {
 }
 
 maybe_exec() {
+  if [[ "$1" == *"<your_"* ]]; then
+    echo "⚠️ Skipping invalid or placeholder command: $1"
+    return
+  fi
+
   if [ "$DRY_RUN" = true ]; then
     echo "[Dry Run] $*"
   else
     eval "$@"
   fi
 }
+
 
 append_report() {
   local key=$1

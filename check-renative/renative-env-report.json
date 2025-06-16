@@ -20,13 +20,6 @@
     "fix_command": ""
   }
 ,
-  "docker": {
-    "status": "missing",
-    "version": "n/a",
-    "fixable": true,
-    "fix_command": "<your_fix_command_here>"
-  }
-,
   "Java (JDK)": {
     "status": "installed",
     "version": "17.0.6",
@@ -37,6 +30,13 @@
   "Watchman": {
     "status": "installed",
     "version": "2025.02.10",
+    "fixable": false,
+    "fix_command": ""
+  }
+,
+  "Docker": {
+    "status": "installed",
+    "version": "20.10.23",
     "fixable": false,
     "fix_command": ""
   }
