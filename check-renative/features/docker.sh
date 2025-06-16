@@ -1,7 +1,7 @@
 #!/bin/bash
-name="docker"
-cmd="<your_command_here>"
-fix_cmd="<your_fix_command_here>"
+name="Docker"
+cmd="docker"
+fix_cmd="brew install --cask docker"
 
 if command -v "$cmd" >/dev/null 2>&1; then
   version=$("$cmd" --version | grep -oE "[0-9]+\.[0-9]+(\.[0-9]+)?" | head -1)
