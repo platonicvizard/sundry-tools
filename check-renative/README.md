@@ -36,3 +36,14 @@ Use the helper script to scaffold a new check:
 
 ```bash
 ./generate-feature.sh <tool-name>
+
+
+# ✅ ReNative Environment Feature Checks
+
+This document is automatically generated from `features/features.json`. It lists all environment features being validated and auto-fixable by the `check-renative-env.sh` CLI.
+
+| Feature Key | Display Name | Command | Auto Fix Command |
+|-------------|--------------|---------|------------------|
+| `docker` | Docker | `docker` | `brew install --cask docker` |
+| `git` | Git | `git` | `brew install git` |
+| `jq` | Jq | `jq` | `brew install jq` |
