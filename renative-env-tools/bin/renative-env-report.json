@@ -1,0 +1,50 @@
+{
+  "Python3": {
+    "status": "installed",
+    "version": "3.13.2",
+    "fixable": false,
+    "fix_command": ""
+  }
+,
+  "Node.js": {
+    "status": "installed",
+    "version": "18.18.2",
+    "fixable": false,
+    "fix_command": ""
+  }
+,
+  "Android SDK": {
+    "status": "installed",
+    "version": "detected",
+    "fixable": false,
+    "fix_command": ""
+  }
+,
+  "Java (JDK)": {
+    "status": "installed",
+    "version": "17.0.6",
+    "fixable": false,
+    "fix_command": ""
+  }
+,
+  "Watchman": {
+    "status": "installed",
+    "version": "2025.02.10",
+    "fixable": false,
+    "fix_command": ""
+  }
+,
+  "Docker": {
+    "status": "installed",
+    "version": "20.10.23",
+    "fixable": false,
+    "fix_command": ""
+  }
+,
+  "Xcode CLI Tools": {
+    "status": "installed",
+    "version": "present",
+    "fixable": false,
+    "fix_command": ""
+  }
+}
